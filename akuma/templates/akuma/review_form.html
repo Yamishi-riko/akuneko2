@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}反応する{% endblock %}
+{% block h1 %}<img src="https://chicodeza.com/wordpress/wp-content/uploads/butterfly-illust5.png" style="width: 4rem;">コメントに反応する {% endblock %}
+{% block content %}
+<form method="post" class="p-4 m-4 bg-light border border-dark rounded form-group">
+    {% csrf_token %}
+    <label>
+        対象コメント
+    </label>
+    <input class="form-control" value="{{ akuma.character }}" readonly>
+    <label>
+        タイトル
+    </label>
+    <input class="form-control" name="title">
+    <label>
+        本文
+    </label>
+    <textarea class="form-control" name="text" rows="3"></textarea>
+    <label>
+        いいね
+    </label>
+    <select class="form-control" name="rate">
+        <option value="0">0</option>
+        <option value="1">1</option>
+    </select>
+    <input type="hidden" name="akuma" value="{{ akuma.id }}">
+    <button type="submit" class="btn btn-outline-dark mt-4">投稿する</button>
+</form>
+{% endblock %}

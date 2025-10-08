@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}コメント修正{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <h3><img src="https://chicodeza.com/wordpress/wp-content/uploads/butterfly-illust5.png" style="width: 3rem;">コメントを修正する</h3>
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-outline-dark">修正する</button>
+</form>
+{% endblock %}

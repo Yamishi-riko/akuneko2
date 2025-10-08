@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}コメント削除{% endblock %}
+
+{% block content %}
+<form method="post">
+    {%csrf_token %}
+
+    <h3><img src="https://chicodeza.com/wordpress/wp-content/uploads/butterfly-illust5.png" style="width: 3rem;">このコメントを削除する</h3>
+    <div class="card">
+        <div class="card-header">
+            <h5>{{ object.character }}</h5>
+            <p>投稿の種類：{{ object.kinds }}</p>
+        </div>
+        <div class="card-body">
+            <h6 class="card-title">所属：{{ object.floor }}</h6>
+            <p>＜コメント＞</p>
+            <p class="card-text">{{ object.text }}</p>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-outline-dark">削除する</button>
+</form>
+{% endblock %}

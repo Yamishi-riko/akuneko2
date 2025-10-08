@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}悪魔執事詳細{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h5 class="card-header">{{ object.character }} <span class="badge bg-dark">{{ object.user }}</span></h5>
+    <div class="card-body">
+        <h6 class="card-title">所属：{{ object.floor }}</h6>
+
+        <img src="{{ object.thumbnail.url }}" style=" width: 15rem;" class="img-thumbnail" />
+
+        <p>＜コメント＞</p>
+        <p class="card-text">{{ object.text }}</p>
+        <a href="{% url 'index' %}" class="btn btn-outline-dark">ホーム</a>
+        <a href="{% url 'list-akuma' %}" class="btn btn-outline-dark">キャラクター</a>
+        <a href="{% url 'review' object.pk %}" class="btn btn-outline-dark">反応する</a>
+        <a href="{% url 'update-akuma' object.pk %}" class="btn btn-outline-dark">編集する</a>
+        <a href="{% url 'delete-akuma' object.pk %}" class="btn btn-outline-dark">削除する</a>
+    </div>
+</div>
+{% for review in object.review_set.all %}
+<h3><img src="https://owl-stock.work/wp-content/uploads/2021/04/01103-tmb.png" style="width: 2rem;">{{ review.user.username }}
+    {% if review.rate == 1 %}
+    <span class="badge rounded-pill bg-dark">good</span>
+    {% endif %}
+    </h3>
+<p class="px-4">{{ review.text }}</p>
+{% endfor %}
+{% endblock content %}

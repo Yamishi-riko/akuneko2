@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}コメント一覧{% endblock %}
+{% block h1 %}<img src="https://chicodeza.com/wordpress/wp-content/uploads/butterfly-illust5.png" style="width: 4rem;">コメント一覧{% endblock %}
+
+{% block content %}
+{% for item in object_list %}
+<div class="shadow p-4 m-4 bg-light border border-dark rounded">
+    <h5>{{ item.character }}  <span class="badge bg-dark">{{ item.user }}</span></h5>
+    <p>投稿の種類：{{ item.kinds }}
+        {% if item.kinds == "つぶやき" %}
+        <span class="badge rounded-pill bg-danger">
+
+        </span>
+        {% elif item.kinds == "豆知識" %}
+        <span class="badge rounded-pill bg-warning text-dark">
+
+        </span>
+        {% elif item.kinds == "考察" %}
+        <span class="badge rounded-pill bg-primary">
+
+        </span>
+        {% elif item.kinds == "その他" %}
+        <span class="badge rounded-pill bg-secondary">
+
+        </span>
+        {% endif %}
+    </p>
+    <h6 class="card-title">所属：{{ item.floor }}</h6>
+    <p>＜コメント＞</p>
+    <p class="card-text">{{ item.text }}</p>
+    <a href="{% url 'detail-akuma' item.pk %}" class="btn btn-outline-dark">詳細</a>
+</div>
+{% endfor %}
+{% endblock content %}
